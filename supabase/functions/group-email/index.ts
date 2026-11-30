@@ -7,6 +7,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import nodemailer from "npm:nodemailer@6.9.16";
 
+// Session level from the (already verified) JWT: "aal2" after the 2-step code, else "aal1".
+const jwtAal = (jwt: string) => { try { return JSON.parse(atob(jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal ?? "aal1"; } catch { return "aal1"; } };
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -39,7 +42,9 @@ Deno.serve(async (req) => {
   if (grupi === "all") {
     // Komunikimi → "Email anëtarëve": only admin, kryetar and komunikimi; all active members.
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-    const { data: prof } = await admin.from("profiles").select("role,deleted_at").eq("id", who.user.id).maybeSingle();
+    // effective_role: 'deleted' for deleted accounts; 'member' for staff without the 2-step code in this session
+    const { data: effRole } = await admin.rpc("effective_role", { p_user: who.user.id, p_aal: jwtAal(jwt) });
+    const prof = { role: (effRole as string) ?? "member", deleted_at: null };
     if (!prof || prof.deleted_at || !["admin", "kryetar", "komunikimi"].includes(prof.role)) return json({ error: "not_allowed" }, 403);
     const { data } = await admin.from("members").select("email").eq("status", "aktiv").lt("id", 9000);
     members = data ?? [];

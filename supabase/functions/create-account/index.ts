@@ -6,6 +6,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// Session level from the (already verified) JWT: "aal2" after the 2-step code, else "aal1".
+const jwtAal = (jwt: string) => { try { return JSON.parse(atob(jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal ?? "aal1"; } catch { return "aal1"; } };
+
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -41,7 +44,9 @@ Deno.serve(async (req) => {
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: caller, error: callerErr } = await admin.auth.getUser(jwt);
   if (callerErr || !caller?.user) return json({ error: "not_authenticated" }, 401);
-  const { data: me } = await admin.from("profiles").select("role").eq("id", caller.user.id).maybeSingle();
+  // effective_role: staff with 2-step verification but a password-only session count as 'member'
+  const { data: effRole } = await admin.rpc("effective_role", { p_user: caller.user.id, p_aal: jwtAal(jwt) });
+  const me = { role: (effRole as string) ?? "" };
   const myRole = me?.role ?? "";
   if (!["admin", "kryetar", "sekretar"].includes(myRole)) return json({ error: "not_admin" }, 403);
 

@@ -2,7 +2,6 @@
 import { createPortal } from "react-dom";
 import { createClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
-import jsQR from "jsqr";
 import {
   Users, CreditCard, Calendar, Megaphone, Settings, LayoutDashboard,
   User, FileText, Download, Search, Plus, LogOut, Bell, CheckCircle2,
@@ -561,14 +560,15 @@ const useT=()=>{
   };
 };
 const DE={
-  /* nav — member */"Kreu":"Übersicht","Profili im":"Mein Profil","Faturat":"Rechnungen","Eventet":"Veranstaltungen","Njoftimet":"Mitteilungen","Karta digjitale":"Digitale Karte","Dono":"Spenden","Sondazhet":"Umfragen",
-  /* nav — admin */"Paneli":"Dashboard","Anëtarët":"Mitglieder","Pagesat":"Zahlungen","Financat":"Finanzen","Rritja":"Wachstum","Kalendari":"Kalender","Zgjedhjet":"Wahlen","Rekrutimi":"Rekrutierung","Harta":"Karte","Komunikimi":"Kommunikation","Donacionet":"Spenden","Kujtesat":"Erinnerungen","Procesverbalet":"Protokolle","Kërkesat":"Anfragen","Arkiva":"Archiv","Cilësimet":"Einstellungen","Detyrat":"Aufgaben",
-  /* sidebar sections */"Anëtar":"Mitglied","Pjesëmarrja":"Teilnahme","Kontributi":"Beitrag","Kryesore":"Hauptmenü","Aktiviteti":"Aktivitäten","Politika":"Politik","Organizimi":"Organisation","Sistemi":"System",
+  /* nav — member */"Kreu":"Übersicht",
+  /* nav — admin */"Paneli":"Dashboard","Rritja":"Wachstum","Kalendari":"Kalender","Rekrutimi":"Rekrutierung","Harta":"Karte","Kujtesat":"Erinnerungen","Detyrat":"Aufgaben",
+  /* sidebar sections */"Pjesëmarrja":"Teilnahme","Kontributi":"Beitrag","Kryesore":"Hauptmenü","Aktiviteti":"Aktivitäten","Politika":"Politik","Organizimi":"Organisation","Sistemi":"System",
   /* section titles */"Paneli kryesor":"Dashboard","Historia e pagesave të anëtarësisë":"Mitgliedsbeitrag-Geschichte","Të gjitha ngjarjet e Pikës":"Alle Veranstaltungen","Tabela Kanban e Pikës":"Kanban-Aufgaben","Rritja e anëtarësisë":"Mitgliederwachstum","Shpërndarja sipas kantonit":"Verteilung nach Kanton","Rekrutimi dhe referimi":"Rekrutierung & Empfehlungen","Komunikimi":"Kommunikation","Cilësimet":"Einstellungen","Arkiva":"Archiv","Sondazhet":"Umfragen","Donacionet":"Spenden","Kujtesat automatike":"Automatische Erinnerungen","Procesverbalet":"Protokolle","Kërkesat":"Anfragen","Zgjedhjet":"Wahlen","Financat":"Finanzen","Eventet":"Veranstaltungen","Check-in i eventit":"Event Check-in","Anëtarët":"Mitglieder","Pagesat":"Zahlungen","Karta digjitale":"Digitale Karte","Profili im":"Mein Profil","Njoftimet":"Mitteilungen","Faturat":"Rechnungen","Dono":"Spenden",
   /* stat labels */"Anëtarë total":"Mitglieder gesamt","Anëtarë aktivë":"Aktive Mitglieder","Kuota paguar":"Beitrag bezahlt","Eventet e ardhshme":"Kommende Events","Kuota vjetore":"Jahresbeitrag","Pagesa 2026":"Zahlung 2026","Anëtar prej":"Mitglied seit","Arkëtuar YTD":"Einnahmen YTD","Target vjetor":"Jahresziel","Progresi":"Fortschritt","Anëtarë 2026":"Mitglieder 2026","Rritja këtë vit":"Wachstum dieses Jahr","Themeluar":"Gegründet","Kantone të përfaqësuara":"Vertretene Kantone","Kantoni me më shumë":"Stärkster Kanton","Anëtarë gjithsej":"Mitglieder gesamt","Gjithsej kërkesa":"Anfragen gesamt","Presin përgjigje":"Warten auf Antwort","U përgjigj":"Beantwortet","Total referime":"Empfehlungen gesamt","Rekrutues aktivë":"Aktive Werber","Rekrutues kryesor":"Top-Werber","Kanë ardhur":"Anwesend","Mungojnë":"Fehlend","Të regjistruar":"Registriert","Gjithsej":"Gesamt","Presin":"Warten","Donacioni mesatar":"Ø Spende","Donacioni më i madh":"Größte Spende","Të bëra":"Zu tun","Për t'u bërë":"Zu tun","Detyrat e mia":"Meine Aufgaben","Duke bërë":"In Arbeit","Bërë":"Erledigt",
   /* buttons */"Shto anëtar":"Mitglied +","Krijo event":"Event +","Shto detyrë":"Aufgabe +","Dil":"Abmelden","Paguaj tani":"Jetzt zahlen","Paguaj":"Bezahlen","Konfirmo pagesën me TWINT":"Mit TWINT bestätigen","Konfirmo pagesën me PostFinance":"Mit PostFinance bestätigen",
   /* roles */"Admin":"Admin","Anëtar":"Mitglied","Sekretar / Admin":"Sekretär / Admin",
-  /* login */"Mirëserdhët":"Willkommen","Hyni në platformë":"Plattform-Login","Hyni me email-in dhe fjalëkalimin tuaj":"Mit E-Mail und Passwort anmelden","Nuk je ende anëtar?":"Noch kein Mitglied?","Administrator":"Administrator","Apliko për anëtarësim":"Mitgliedschaft beantragen","Formulari publik i aplikimit":"Öffentliches Antragsformular",
+  /* login */"Mirëserdhët":"Willkommen","Hyni në platformë":"Plattform-Login","Hyni me email-in dhe fjalëkalimin tuaj":"Mit E-Mail und Passwort anmelden","Nuk je ende anëtar?":"Noch kein Mitglied?","Administrator":"Administrator","Apliko për anëtarësim":"Mitgliedschaft beantragen","Formulari publik i aplikimit":"Öffentliches Antragsformular","Shto në kalendar":"Zum Kalender hinzufügen","Njoftimet në telefon":"Benachrichtigungen aufs Handy","Njoftimet në telefon: aktive":"Benachrichtigungen aufs Handy: aktiv","Aktivizo njoftimet":"Benachrichtigungen aktivieren","Çaktivizo":"Deaktivieren","Më vonë":"Später",
+  "Merr njoftim në telefon kur ka event të ri, njoftim, sondazh ose kujtesë pagese.":"Erhalte eine Nachricht aufs Handy bei neuen Events, Mitteilungen, Umfragen oder Zahlungserinnerungen.","Njoftimet janë aktive në këtë pajisje.":"Benachrichtigungen sind auf diesem Gerät aktiv.",
 };
 
 function useInstallPrompt(){
@@ -1677,9 +1677,12 @@ function MemberEvents({me,events,onRsvpChange}){
                   </div>
                 </div>
                 {!ev.past&&(
-                  <button className={`vv-btn${reg?" ghost":""}`} onClick={()=>toggle(ev)}>
-                    {reg?<><CalendarX size={15}/>Çregjistrohu</>:<><CalendarCheck size={15}/>Regjistrohu</>}
-                  </button>
+                  <div style={{display:"flex",flexDirection:"column",gap:8,alignItems:"stretch"}}>
+                    <button className={`vv-btn${reg?" ghost":""}`} onClick={()=>toggle(ev)}>
+                      {reg?<><CalendarX size={15}/>Çregjistrohu</>:<><CalendarCheck size={15}/>Regjistrohu</>}
+                    </button>
+                    <AddToCalendar ev={ev}/>
+                  </div>
                 )}
               </div>
             </Card>
@@ -4019,6 +4022,8 @@ export default function App(){
   const liveAdmin=live&&staffRole!=="member"&&role==="admin";
   // Zgjedhjet is still demo content: hidden with a real login until it is built on real data.
   const myAdminTabs=tabsForRole(staffRole,adminTabs).filter(t=>!(live&&t.key==="elections"));
+  // A tapped push notification opens its page (?tab=… or a message from the service worker).
+  usePushOpenTab(live,(t)=>{setRole("member");setTab(t);});
   const [dbMembers,setDbMembers,dbMembersLoaded]=useDbTable("members",live,{
     // Members may only change their own basic data; payment, status and role need the 'members' permission.
     onUpdate:async(old,row)=>{
@@ -4163,6 +4168,9 @@ export default function App(){
   function handleRsvpChange(eventId,newRsvp){setEvents(prev=>prev.map(e=>e.id===eventId?{...e,rsvp:newRsvp}:e));}
 
   if(needsPassword) return <LangCtx.Provider value={lang}><div className={`vv${dark?" vv--dark":""}`}><style>{css}</style><SetPasswordScreen kind={AUTH_LINK_TYPE} onDone={finishPasswordSetup}/></div></LangCtx.Provider>;
+  if(authUser&&authUser.mfaPending) return <LangCtx.Provider value={lang}><div className={`vv${dark?" vv--dark":""}`}><style>{css}</style><MfaChallengeScreen onCancel={handleLogout} onDone={async()=>{
+    const {data}=await supabase.auth.getUser();const p=data.user?await loadProfile(data.user):null;
+    if(p&&!p.mfaPending){setAuthUser(p);setRole(p.role);setTab("home");}}}/></div></LangCtx.Provider>;
   if(!role&&!showLogin) return <PublicHome onLogin={()=>setShowLogin(true)} onApply={()=>setRole("apply")}/>;
   if(!role&&showLogin) return <LangCtx.Provider value={lang}><div className={`vv${dark?" vv--dark":""}`}><style>{css}</style><Login onLogin={handleLogin} lang={lang} onLangToggle={()=>setLang(l=>l==="sq"?"de":"sq")} onBack={()=>setShowLogin(false)}/></div></LangCtx.Provider>;
   if(role==="interest") return <LangCtx.Provider value={lang}><div className={`vv${dark?" vv--dark":""}`}><style>{css}</style><OutreachInterestForm group={new URLSearchParams(window.location.search).get("informohu")} onBack={()=>{setRole(null);setShowLogin(false);}}/></div></LangCtx.Provider>;
@@ -4217,10 +4225,11 @@ export default function App(){
     switch(tab){
       case"home": return <>
         {live&&<PaymentReminderBanner notifs={liveNotifs.items.filter(n=>!n.read_at&&n.member_id===me.id&&n.kind==="kujtese_pagese")} paid={me.pay!=="papaguar"} onPay={()=>setTab("invoices")} onDismiss={liveNotifs.markAllRead}/>}
+        {live&&<PushPrompt compact/>}
         {live&&<EventFeedbackPrompt me={me} events={events}/>}
         <MemberHome me={me} events={events} announcements={announcements} polls={polls} live={live}/>
       </>;
-      case"profile": return <MemberProfile me={me} onSave={saveMyProfile}/>;
+      case"profile": return <>{live&&<PushPrompt/>}{live&&staffRole!=="member"&&<MfaSetupCard/>}<MemberProfile me={me} onSave={saveMyProfile}/></>;
       case"invoices": return <MemberInvoices me={me} live={live?{payments:livePayments.payments,report:livePayments.report,settings:liveSettings}:null}/>;
       case"events": return <MemberEvents me={me} events={events} onRsvpChange={handleRsvpChange}/>;
       case"news": return <MemberNews announcements={announcements} docs={seedDocs} news={seedNews} live={live}/>;
@@ -4275,9 +4284,10 @@ export default function App(){
           role={role} tab={tab} setTab={setTab} onLogout={handleLogout}
           adminTabs={myAdminTabs} memberTabs={memberTabs}
           liveNotifs={live?{
-            items:liveNotifs.items.filter(n=>n.member_id===me.id).map(n=>({id:n.id,type:n.kind==="aplikim_i_ri"?"member":n.kind==="kontakt_i_radhes"?"request":n.kind==="buxhet"?"poll":"payment",title:n.title,body:n.body,time:timeAgo(n.created_at),read:!!n.read_at,
+            items:liveNotifs.items.filter(n=>n.member_id===me.id).map(n=>({id:n.id,type:n.kind==="aplikim_i_ri"?"member":n.kind==="kontakt_i_radhes"?"request":n.kind==="buxhet"||n.kind==="sondazh_i_ri"?"poll":n.kind==="event_i_ri"||n.kind==="njoftim_i_ri"?"event":"payment",title:n.title,body:n.body,time:timeAgo(n.created_at),read:!!n.read_at,
               // A new application opens Onboarding, a follow-up reminder the Studentët/Rinia page (management view only).
-              go:role!=="admin"?null:n.kind==="aplikim_i_ri"&&myAdminTabs.some(t=>t.key==="onboarding")?"onboarding"
+              // New event / announcement / poll (and a payment reminder) open the member page.
+              go:role!=="admin"?(MEMBER_NOTIF_TAB[n.kind]||null):n.kind==="aplikim_i_ri"&&myAdminTabs.some(t=>t.key==="onboarding")?"onboarding"
                 :n.kind==="kontakt_i_radhes"&&OUTREACH_GROUPS[staffRole]?staffRole
                 :n.kind==="buxhet"?(OUTREACH_GROUPS[staffRole]?staffRole:myAdminTabs.some(t=>t.key==="finance")?"finance":null):null})),
             markAll:liveNotifs.markAllRead,
@@ -5242,7 +5252,10 @@ async function loadProfile(user){
   if(!data||data.deleted_at) return null;
   // role: which shell to show ("admin" for every staff role); staffRole: the real role from the database.
   const staffRole=STAFF_ROLES[data.role]?data.role:"member";
-  return {id:user.id,role:staffRole==="member"?"member":"admin",staffRole,email:user.email,name:(data.full_name||"").trim()||nameFromEmail(user.email)};
+  // Two-step verification: with an active authenticator the second step must be done first.
+  let mfaPending=false;
+  try{const {data:aal}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();mfaPending=!!aal&&aal.nextLevel==="aal2"&&aal.currentLevel!=="aal2";}catch{}
+  return {id:user.id,role:staffRole==="member"?"member":"admin",staffRole,email:user.email,name:(data.full_name||"").trim()||nameFromEmail(user.email),mfaPending};
 }
 
 // "egzont.demiri@x.ch" -> "Egzont Demiri" (used only when the profile has no full_name)
@@ -5734,6 +5747,9 @@ function QrCameraScanner({onScan}){
         stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
         if(stopped){stream.getTracks().forEach(t=>t.stop());return;}
         const v=videoRef.current;v.srcObject=stream;
+        // jsQR is only needed here (check-in camera): loaded on demand, not with the app
+        const jsQR=(await import("jsqr")).default;
+        if(stopped) return;
         await v.play();setReady(true);
         const cv=canvasRef.current,ctx=cv.getContext("2d",{willReadFrequently:true});
         const tick=()=>{
@@ -6901,25 +6917,7 @@ function OutreachHome({group,me,live,onOpen}){
           </div>
         ))}
       </Card>
-      {contacts&&!people.length&&(
-        <Card style={{marginBottom:18,border:`2px solid ${C.red}`,background:"#FFF7F6"}}>
-          <div className="vv-eyebrow" style={{marginBottom:6}}>Fillo këtu</div>
-          <div style={{fontWeight:800,fontSize:18,marginBottom:8}}>{g.partner?"Marrëdhëniet SP/VV në 3 hapa":<>Puna jote si sekretare e {g.title==="Rinia"?"Rinisë":"Studentëve"} në 3 hapa</>}</div>
-          {g.partner?<ol style={{margin:"0 0 14px",paddingLeft:20,lineHeight:1.8,fontSize:14}}>
-            <li><b>Shto kontaktet e SP-së</b> që i njeh (emri, funksioni, seksioni, kontakti).</li>
-            <li><b>Regjistro takimet</b> te “Takimet dhe kalendari” dhe çfarë u vendos te historiku i kontaktit.</li>
-            <li><b>Planifiko eventet e përbashkëta</b> dhe ndiq statusin deri te “Partner i rregullt”.</li>
-          </ol>:<ol style={{margin:"0 0 14px",paddingLeft:20,lineHeight:1.8,fontSize:14}}>
-            <li><b>Shto kontaktet</b> e {g.title==="Rinia"?"të rinjve":"studentëve"} që i njeh (emri, telefoni, pëlqimi).</li>
-            <li><b>Ndaj QR-në “Dua të informohem”</b> në grupet tuaja: kush e plotëson, del vetë këtu.</li>
-            <li><b>Kontaktoji</b> me butonin “Mesazh” dhe ndiq statusin deri te “U bë anëtar”.</li>
-          </ol>}
-          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-            <button className="vv-btn" onClick={()=>{try{sessionStorage.setItem("vv-outreach-add","1");}catch{}onOpen();}}><Plus size={15}/>Shto kontaktin e parë</button>
-            {!g.partner&&<button className="vv-btn ghost" onClick={onOpen}>Ndaj formularin me QR</button>}
-          </div>
-        </Card>
-      )}
+      {contacts&&<OutreachSteps g={g} people={people} referrals={referrals||[]} onOpen={onOpen}/>}
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(170px,1fr))",gap:12}}>
         {stats.map(([l,v,col])=>(
           <Card key={l}><div style={{fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:".05em",color:C.inkSoft}}>{l}</div>
@@ -8076,4 +8074,317 @@ function escH(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 function csvSafe(v){
   const s=String(v??"");
   return /^[=@\t\r]/.test(s)||/^[+-](?![\d\s()]*$)/.test(s)?"'"+s:s;
+}
+
+
+/* "Shto në kalendar": Google Calendar link + .ics file (Apple, Outlook, Android). Events store
+   the date as dd.mm.yyyy and the time as HH:MM (Zürich local time); default length 2 hours. */
+function eventIcsTimes(ev){
+  const m=String(ev.date||"").match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if(!m) return null;
+  const tm=String(ev.time||"").match(/(\d{1,2}):(\d{2})/);
+  const p=n=>String(n).padStart(2,"0");
+  const ymd=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}`;
+  if(!tm){const s=new Date(+m[3],+m[2]-1,+m[1]);return {allDay:true,start:ymd(s),end:ymd(new Date(+m[3],+m[2]-1,+m[1]+1))};}
+  const s=new Date(+m[3],+m[2]-1,+m[1],+tm[1],+tm[2]);const e=new Date(s.getTime()+2*3600e3);
+  const f=x=>`${ymd(x)}T${p(x.getHours())}${p(x.getMinutes())}00`;
+  return {allDay:false,start:f(s),end:f(e)};
+}
+function icsEscape(v){return String(v??"").replace(/\\/g,"\\\\").replace(/[,;]/g,c=>"\\"+c).replace(/\r?\n/g,"\\n");}
+function downloadEventIcs(ev){
+  const tt=eventIcsTimes(ev);if(!tt) return;
+  const dt=(k,v)=>tt.allDay?`${k};VALUE=DATE:${v}`:`${k};TZID=Europe/Zurich:${v}`;
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VV Pika Zurich//SQ","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    `UID:event-${ev.id}@vv-pika-zurich`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").slice(0,15)}Z`,
+    dt("DTSTART",tt.start),dt("DTEND",tt.end),`SUMMARY:${icsEscape(ev.title)}`,`LOCATION:${icsEscape(ev.place)}`,
+    `DESCRIPTION:${icsEscape("Lëvizja VETËVENDOSJE! Pika Zürich")}`,
+    "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY",`DESCRIPTION:${icsEscape(ev.title)}`,"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;
+  a.download=`${String(ev.title||"").replace(/[^\wÀ-ſ -]/g,"").trim().slice(0,60)||"eventi"}.ics`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function googleCalendarUrl(ev){
+  const tt=eventIcsTimes(ev);if(!tt) return null;
+  const q=new URLSearchParams({action:"TEMPLATE",text:ev.title||"",dates:`${tt.start}/${tt.end}`,location:ev.place||"",details:"Lëvizja VETËVENDOSJE! Pika Zürich",ctz:"Europe/Zurich"});
+  return "https://calendar.google.com/calendar/render?"+q.toString();
+}
+function AddToCalendar({ev}){
+  const t=useT();
+  const [open,setOpen]=useState(false);
+  const g=googleCalendarUrl(ev);
+  if(!g) return null;
+  const item={display:"block",width:"100%",textAlign:"left",padding:"9px 12px",borderRadius:8,border:0,background:"none",color:C.ink,fontSize:14,cursor:"pointer",textDecoration:"none"};
+  return(
+    <div style={{position:"relative"}}>
+      <button className="vv-btn ghost" style={{width:"100%",justifyContent:"center",fontSize:13}} onClick={()=>setOpen(o=>!o)} aria-expanded={open}>
+        <Calendar size={14}/>{t("Shto në kalendar")}
+      </button>
+      {open&&<div style={{position:"absolute",right:0,top:"calc(100% + 6px)",zIndex:20,background:"#fff",border:`1px solid ${C.line}`,borderRadius:10,boxShadow:"0 8px 24px rgba(0,0,0,.12)",padding:6,minWidth:210}}>
+        <a href={g} target="_blank" rel="noreferrer" onClick={()=>setOpen(false)} style={item}>Google Calendar</a>
+        <button onClick={()=>{downloadEventIcs(ev);setOpen(false);}} style={item}>iPhone / Outlook (.ics)</button>
+      </div>}
+    </div>
+  );
+}
+
+
+/* ── Push notifications on the phone ──
+   public/sw.js shows them; the database sends one for every row in notifications (Edge Function
+   send-push). The VAPID public key is not secret (the private one is in Supabase Vault).
+   iPhone: only works when the app is added to the home screen (iOS 16.4+). */
+const VAPID_PUBLIC_KEY="BAN1JY33nWj89Kped0mqVEUb5nzE6qpFKJvovBdzKfRPKa3Uq2aFArN4gVYvUBDMm2nqOo4ANN77fv6cEjt5js0";
+const MEMBER_NOTIF_TAB={kujtese_pagese:"invoices",event_i_ri:"events",njoftim_i_ri:"news",sondazh_i_ri:"polls"};
+const MEMBER_TAB_KEYS=["home","profile","invoices","events","news","card","donate","polls","messages","minutes","meso","tasks"];
+function pushSupported(){return typeof window!=="undefined"&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
+function isIos(){return /iphone|ipad|ipod/i.test(navigator.userAgent||"");}
+function isStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch{return false;}}
+function b64urlToBytes(s){const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+async function swRegistration(){
+  if(!("serviceWorker" in navigator)) return null;
+  return (await navigator.serviceWorker.getRegistration("/"))||navigator.serviceWorker.register("/sw.js");
+}
+function usePushOpenTab(live,open){
+  const pending=useRef(null);
+  const openRef=useRef(open);openRef.current=open;
+  useEffect(()=>{
+    try{
+      const sp=new URLSearchParams(window.location.search);const t=sp.get("tab");
+      if(t&&MEMBER_TAB_KEYS.includes(t)){pending.current=t;sp.delete("tab");
+        const q=sp.toString();window.history.replaceState(null,"",window.location.pathname+(q?"?"+q:"")+window.location.hash);}
+    }catch{}
+    if(!("serviceWorker" in navigator)) return;
+    // keep the worker registered so pushes keep arriving
+    navigator.serviceWorker.getRegistration("/").then(r=>{if(r) r.update().catch(()=>{});}).catch(()=>{});
+    const onMsg=e=>{const t=e.data&&e.data.type==="open-tab"&&e.data.tab;if(t&&MEMBER_TAB_KEYS.includes(t)) openRef.current(t);};
+    navigator.serviceWorker.addEventListener("message",onMsg);
+    return()=>navigator.serviceWorker.removeEventListener("message",onMsg);
+  },[]);
+  useEffect(()=>{if(live&&pending.current){const t=pending.current;pending.current=null;openRef.current(t);}},[live]);
+}
+function usePushState(){
+  const [state,setState]=useState("loading"); // loading | unsupported | ios-install | denied | off | on
+  async function check(){
+    if(!pushSupported()){setState(isIos()&&!isStandalone()?"ios-install":"unsupported");return;}
+    if(Notification.permission==="denied"){setState("denied");return;}
+    try{const reg=await navigator.serviceWorker.getRegistration("/");const sub=reg&&await reg.pushManager.getSubscription();setState(sub?"on":"off");}
+    catch{setState("off");}
+  }
+  useEffect(()=>{check();},[]);
+  async function enable(){
+    try{
+      const perm=await Notification.requestPermission();
+      if(perm!=="granted"){setState(perm==="denied"?"denied":"off");return false;}
+      const reg=await swRegistration();await navigator.serviceWorker.ready;
+      const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64urlToBytes(VAPID_PUBLIC_KEY)});
+      const j=sub.toJSON();
+      const {error}=await supabase.from("push_subscriptions").upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_agent:navigator.userAgent.slice(0,200)},{onConflict:"endpoint",ignoreDuplicates:true});
+      if(error){dbError(error,"Njoftimet nuk u aktivizuan.");return false;}
+      setState("on");return true;
+    }catch(e){console.warn("push",e);dbError(e,"Njoftimet nuk u aktivizuan në këtë pajisje.");return false;}
+  }
+  async function disable(){
+    try{
+      const reg=await navigator.serviceWorker.getRegistration("/");const sub=reg&&await reg.pushManager.getSubscription();
+      if(sub){await supabase.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);await sub.unsubscribe();}
+      setState("off");
+    }catch{setState("off");}
+  }
+  return {state,enable,disable};
+}
+function PushPrompt({compact=false}){
+  const t=useT();
+  const {state,enable,disable}=usePushState();
+  const [hidden,setHidden]=useState(()=>{try{return compact&&localStorage.getItem("vv-push-hide")==="1";}catch{return false;}});
+  const [busy,setBusy]=useState(false);
+  if(state==="loading"||hidden) return null;
+  if(compact&&!["off","ios-install"].includes(state)) return null;
+  const hide=()=>{try{localStorage.setItem("vv-push-hide","1");}catch{}setHidden(true);};
+  const text={
+    off:"Merr njoftim në telefon kur ka event të ri, njoftim, sondazh ose kujtesë pagese.",
+    on:"Njoftimet janë aktive në këtë pajisje.",
+    denied:"Njoftimet janë bllokuar për këtë faqe. Lejoji te cilësimet e shfletuesit (ikona e drynit pranë adresës).",
+    "ios-install":"Në iPhone njoftimet punojnë vetëm kur aplikacioni është në ekranin kryesor: Safari → Ndaj (katrori me shigjetë) → \"Shto në ekranin kryesor\", pastaj hape prej andej.",
+    unsupported:"Ky shfletues nuk i mbështet njoftimet. Provo me Chrome, Edge, Firefox ose Safari (iPhone: nga ekrani kryesor).",
+  }[state];
+  return(
+    <Card style={{marginBottom:18,border:state==="off"&&compact?`1.5px solid ${C.red}`:undefined}}>
+      <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap"}}>
+        <BellRing size={20} color={state==="on"?C.green:C.red} style={{flexShrink:0,marginTop:2}}/>
+        <div style={{flex:"1 1 220px",minWidth:0}}>
+          <b style={{fontSize:14}}>{t(state==="on"?"Njoftimet në telefon: aktive":"Njoftimet në telefon")}</b>
+          <div style={{fontSize:13,color:C.inkSoft,marginTop:4,lineHeight:1.5}}>{t(text)}</div>
+        </div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+          {state==="off"&&<button className="vv-btn" disabled={busy} onClick={async()=>{setBusy(true);await enable();setBusy(false);}}><Bell size={15}/>{t("Aktivizo njoftimet")}</button>}
+          {state==="on"&&!compact&&<button className="vv-btn ghost" disabled={busy} onClick={async()=>{setBusy(true);await disable();setBusy(false);}}>{t("Çaktivizo")}</button>}
+          {compact&&<button className="vv-btn ghost" onClick={hide} aria-label="Mbyll">{t("Më vonë")}</button>}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+
+/* "Fillo këtu" for Studentët / Rinia / SP-VV: 3 steps with a ✓ as each is done (from real data).
+   It stays on the dashboard until all three are done (the secretaries did not use the page in the
+   2026-11-21 test, so it now guides step by step instead of disappearing after the first contact). */
+function OutreachSteps({g,people,referrals,onOpen}){
+  const reached=people.some(c=>c.status!=="identifikuar");
+  const steps=g.partner?[
+    {done:people.length>0,title:"Shto kontaktet e SP-së",text:"që i njeh (emri, funksioni, seksioni, kontakti)."},
+    {done:reached,title:"Regjistro takimin e parë",text:"te “Takimet dhe kalendari” dhe ndrysho statusin e kontaktit."},
+    {done:people.some(c=>["aplikoi","anetar"].includes(c.status)),title:"Planifiko një event të përbashkët",text:"dhe ndiq statusin deri te “Partner i rregullt”."},
+  ]:[
+    {done:people.length>0,title:"Shto kontaktin e parë",text:`të ${g.title==="Rinia"?"një të riu":"një studenti"} që e njeh (emri, telefoni, pëlqimi).`},
+    {done:people.some(c=>(c.extra||{}).burimi==="formulari")||referrals.length>0,title:"Ndaj QR-në “Dua të informohem”",text:"në grupet tuaja (WhatsApp, Instagram): kush e plotëson, del vetë këtu."},
+    {done:reached,title:"Kontakto dikë",text:"me butonin “Mesazh” dhe ndrysho statusin deri te “U bë anëtar”."},
+  ];
+  const n=steps.filter(s=>s.done).length;
+  if(n===steps.length) return null;
+  return(
+    <Card style={{marginBottom:18,border:`2px solid ${C.red}`,background:"#FFF7F6"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
+        <div className="vv-eyebrow" style={{marginBottom:6}}>Fillo këtu</div>
+        <div style={{fontSize:12,fontWeight:700,color:C.inkSoft}}>{n} nga {steps.length} hapa</div>
+      </div>
+      <div style={{fontWeight:800,fontSize:18,marginBottom:10}}>{g.partner?"Marrëdhëniet SP/VV në 3 hapa":<>Puna jote si sekretare e {g.title==="Rinia"?"Rinisë":"Studentëve"} në 3 hapa</>}</div>
+      <div style={{height:6,background:"#F3D9D6",borderRadius:4,overflow:"hidden",marginBottom:12}}><div style={{height:"100%",width:`${n*100/steps.length}%`,background:C.green,transition:"width .4s"}}/></div>
+      <div style={{display:"grid",gap:10,marginBottom:14}}>
+        {steps.map((s,i)=>(
+          <div key={i} style={{display:"flex",gap:10,alignItems:"flex-start",opacity:s.done?.6:1}}>
+            <div style={{width:24,height:24,borderRadius:"50%",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:800,
+              background:s.done?C.green:"#fff",color:s.done?"#fff":C.red,border:s.done?"none":`2px solid ${C.red}`}}>{s.done?"✓":i+1}</div>
+            <div style={{fontSize:14,lineHeight:1.5}}><b style={{textDecoration:s.done?"line-through":"none"}}>{s.title}</b> {s.text}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        {!steps[0].done&&<button className="vv-btn" onClick={()=>{try{sessionStorage.setItem("vv-outreach-add","1");}catch{}onOpen();}}><Plus size={15}/>Shto kontaktin e parë</button>}
+        {steps[0].done&&<button className="vv-btn" onClick={onOpen}>Vazhdo te {g.title}</button>}
+        {!g.partner&&!steps[1].done&&<button className="vv-btn ghost" onClick={onOpen}><QrCode size={15}/>Ndaj formularin me QR</button>}
+      </div>
+    </Card>
+  );
+}
+
+
+/* ── Two-step verification (TOTP: Google Authenticator, Microsoft Authenticator, 1Password …) ──
+   For staff accounts. Once active, the database only grants staff rights to a session that passed
+   the 6-digit code (private.my_role checks JWT aal2); with only the password the account is a member. */
+function MfaChallengeScreen({onDone,onCancel}){
+  const [code,setCode]=useState("");
+  const [err,setErr]=useState("");
+  const [busy,setBusy]=useState(false);
+  async function submit(e){
+    e.preventDefault();setErr("");
+    if(!/^\d{6}$/.test(code.trim())){setErr("Shkruaj kodin me 6 shifra nga aplikacioni.");return;}
+    setBusy(true);
+    try{
+      const {data:f,error:fe}=await supabase.auth.mfa.listFactors();
+      if(fe) throw fe;
+      const factor=(f&&f.totp||[])[0];
+      if(!factor) throw new Error("no factor");
+      const {error}=await supabase.auth.mfa.challengeAndVerify({factorId:factor.id,code:code.trim()});
+      if(error) throw error;
+      await onDone();
+    }catch(e2){
+      setErr(/invalid|expired/i.test((e2&&e2.message)||"")?"Kodi është i gabuar ose ka skaduar. Provo kodin e ri.":/rate|too many/i.test((e2&&e2.message)||"")?"Shumë tentativa. Prit pak minuta.":"Verifikimi nuk u krye. Provo përsëri.");
+    }
+    setBusy(false);
+  }
+  return(
+    <div style={{minHeight:"100dvh",display:"flex",alignItems:"center",justifyContent:"center",padding:16,background:C.paper}}>
+      <Card style={{maxWidth:400,width:"100%"}}>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:12}}><ShieldCheck size={24} color={C.red}/><b style={{fontSize:18}}>Verifikimi me dy hapa</b></div>
+        <p style={{fontSize:14,color:C.inkSoft,lineHeight:1.5,margin:"0 0 16px"}}>Hap aplikacionin Authenticator në telefon dhe shkruaj kodin me 6 shifra për <b>VV Pika Zürich</b>.</p>
+        <form onSubmit={submit}>
+          <input className="vv-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus placeholder="123456"
+            value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,""))} disabled={busy}
+            style={{fontSize:24,letterSpacing:8,textAlign:"center",width:"100%",marginBottom:12}}/>
+          {err&&<div role="alert" style={{color:C.red,fontSize:13,marginBottom:12}}>{err}</div>}
+          <button type="submit" className="vv-btn" style={{width:"100%",justifyContent:"center"}} disabled={busy}>{busy?"Duke verifikuar…":"Verifiko"}</button>
+          <button type="button" className="vv-login-link" style={{marginTop:12}} onClick={onCancel}>Dil</button>
+        </form>
+      </Card>
+    </div>
+  );
+}
+
+function MfaSetupCard(){
+  const [factor,setFactor]=useState(undefined); // undefined = loading, null = none
+  const [enroll,setEnroll]=useState(null);      // {id, qr, secret} while setting up
+  const [code,setCode]=useState("");
+  const [msg,setMsg]=useState("");
+  const [busy,setBusy]=useState(false);
+  async function load(){
+    try{const {data}=await supabase.auth.mfa.listFactors();setFactor((data&&data.totp||[])[0]||null);}catch{setFactor(null);}
+  }
+  useEffect(()=>{load();},[]);
+  async function start(){
+    setMsg("");setBusy(true);
+    try{
+      const {data:all}=await supabase.auth.mfa.listFactors();
+      for(const f of (all&&all.all||[]).filter(f=>f.status!=="verified")) await supabase.auth.mfa.unenroll({factorId:f.id});
+      const {data,error}=await supabase.auth.mfa.enroll({factorType:"totp",friendlyName:"VV Pika Zürich "+new Date().toISOString().slice(0,10)});
+      if(error) throw error;
+      setEnroll({id:data.id,qr:data.totp.qr_code,secret:data.totp.secret});
+    }catch(e){setMsg("Aktivizimi nuk filloi. Provo përsëri.");console.warn(e);}
+    setBusy(false);
+  }
+  async function confirm(e){
+    e.preventDefault();setMsg("");
+    if(!/^\d{6}$/.test(code)){setMsg("Shkruaj kodin me 6 shifra.");return;}
+    setBusy(true);
+    const {error}=await supabase.auth.mfa.challengeAndVerify({factorId:enroll.id,code});
+    setBusy(false);
+    if(error){setMsg("Kodi është i gabuar. Kontrollo orën e telefonit dhe provo kodin e ri.");return;}
+    setEnroll(null);setCode("");setMsg("✓ Verifikimi me dy hapa u aktivizua. Herën tjetër do të të kërkohet kodi pas fjalëkalimit.");load();
+  }
+  async function remove(){
+    if(!factor) return;
+    setBusy(true);setMsg("");
+    const {error}=await supabase.auth.mfa.unenroll({factorId:factor.id});
+    setBusy(false);
+    if(error){setMsg("Çaktivizimi kërkon një hyrje të re me kod. Dil dhe hyr përsëri, pastaj provo.");return;}
+    setMsg("Verifikimi me dy hapa u çaktivizua.");load();
+  }
+  if(factor===undefined) return null;
+  return(
+    <Card style={{marginBottom:18,border:!factor&&!enroll?"1.5px solid #FCD34D":undefined}}>
+      <div style={{display:"flex",gap:12,alignItems:"flex-start",flexWrap:"wrap"}}>
+        <ShieldCheck size={20} color={factor?C.green:C.amber} style={{flexShrink:0,marginTop:2}}/>
+        <div style={{flex:"1 1 240px",minWidth:0}}>
+          <b style={{fontSize:14}}>Verifikimi me dy hapa {factor?"· aktiv":"(i rekomanduar për stafin)"}</b>
+          <div style={{fontSize:13,color:C.inkSoft,marginTop:4,lineHeight:1.5}}>
+            {factor?"Pas fjalëkalimit kërkohet edhe kodi nga aplikacioni Authenticator. Pa kod, llogaria jote nuk ka të drejta stafi.":"Llogaria jote ka qasje në të dhënat e anëtarëve. Me një kod nga telefoni, një fjalëkalim i vjedhur nuk mjafton për të hyrë."}
+          </div>
+        </div>
+        {!enroll&&(factor
+          ?<button className="vv-btn ghost" disabled={busy} onClick={remove}>Çaktivizo</button>
+          :<button className="vv-btn" disabled={busy} onClick={start}><KeyRound size={15}/>Aktivizo</button>)}
+      </div>
+      {enroll&&(
+        <form onSubmit={confirm} style={{marginTop:16,borderTop:`1px solid ${C.line}`,paddingTop:16}}>
+          <ol style={{margin:"0 0 12px",paddingLeft:20,fontSize:14,lineHeight:1.7}}>
+            <li>Instalo <b>Google Authenticator</b> ose <b>Microsoft Authenticator</b> në telefon.</li>
+            <li>Në aplikacion: “+” → skano këtë kod QR.</li>
+            <li>Shkruaj këtu kodin me 6 shifra që shfaqet.</li>
+          </ol>
+          <div style={{display:"flex",gap:16,flexWrap:"wrap",alignItems:"center",marginBottom:12}}>
+            <img src={enroll.qr} alt="Kodi QR për aplikacionin Authenticator" width={180} height={180} style={{background:"#fff",padding:6,borderRadius:8,border:`1px solid ${C.line}`}}/>
+            <div style={{fontSize:12,color:C.inkSoft,maxWidth:260,wordBreak:"break-all"}}>Nuk mund të skanosh? Shkruaje me dorë këtë çelës:<br/><code style={{fontSize:13,color:C.ink}}>{enroll.secret}</code></div>
+          </div>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            <input className="vv-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code}
+              onChange={e=>setCode(e.target.value.replace(/\D/g,""))} style={{width:140,fontSize:18,letterSpacing:4,textAlign:"center"}}/>
+            <button type="submit" className="vv-btn grn" disabled={busy}>Konfirmo</button>
+            <button type="button" className="vv-btn ghost" disabled={busy} onClick={async()=>{try{await supabase.auth.mfa.unenroll({factorId:enroll.id});}catch{}setEnroll(null);setCode("");}}>Anulo</button>
+          </div>
+        </form>
+      )}
+      {msg&&<div role="status" style={{fontSize:13,marginTop:12,color:msg.startsWith("✓")?C.green:C.inkSoft}}>{msg}</div>}
+    </Card>
+  );
 }
