@@ -24,7 +24,9 @@ const flat = (r: Row) => ({ ...((r.extra as Row) ?? {}), ...r, extra: undefined 
 
 function toCsv(rows: Row[], cols: [string, string][]) {
   const esc = (v: unknown) => {
-    const s = v == null ? "" : String(v);
+    let s = v == null ? "" : String(v);
+    // CSV injection: Excel runs cells starting with = + - @ as formulas; keep them as text.
+    if (/^[=@\t\r]/.test(s) || /^[+-](?![\d\s()]*$)/.test(s)) s = "'" + s;
     return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lines = [cols.map(([, h]) => h).join(";"), ...rows.map((r) => cols.map(([k]) => esc(r[k])).join(";"))];

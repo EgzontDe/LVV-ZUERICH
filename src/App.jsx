@@ -465,7 +465,7 @@ function getUpcomingBirthdays(members,days=14){
     .sort((a,b)=>a.daysUntil-b.daysUntil);
 }
 function shareEventCard(ev){
-  const html=`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>${ev.title}</title>
+  const html=`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>${escH(ev.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#f3f2ef;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;font-family:'Inter',sans-serif}
 .card{width:540px;height:540px;background:linear-gradient(150deg,#E2231A 0%,#8C1009 100%);border-radius:28px;padding:48px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:0 24px 80px rgba(226,35,26,.35)}
@@ -481,10 +481,10 @@ function shareEventCard(ev){
 <div class="card">
   <div class="bg">!</div>
   <div><div class="label">VETËVENDOSJE! · Pika Zürich</div>
-  <div class="title">${ev.title}</div></div>
+  <div class="title">${escH(ev.title)}</div></div>
   <div class="meta">
-    <div class="meta-row">📅 ${ev.date} · ${ev.time}</div>
-    <div class="meta-row">📍 ${ev.place}</div>
+    <div class="meta-row">📅 ${escH(ev.date)} · ${escH(ev.time)}</div>
+    <div class="meta-row">📍 ${escH(ev.place)}</div>
     <div class="meta-row">👥 ${ev.rsvp.length} të regjistruar · ${ev.public?"Event publik":"Event i brendshëm"}</div>
   </div>
   <div class="logo">LËVIZJA VETËVENDOSJE!</div>
@@ -499,7 +499,7 @@ function exportCSV(rows,filename){
   const keys=Object.keys(rows[0]);
   const lines=[
     keys.join(";"),
-    ...rows.map(r=>keys.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(";"))
+    ...rows.map(r=>keys.map(k=>`"${csvSafe(r[k]).replace(/"/g,'""')}"`).join(";"))
   ].join("\n");
   const blob=new Blob(["﻿"+lines],{type:"text/csv;charset=utf-8;"});
   const url=URL.createObjectURL(blob);
@@ -1887,7 +1887,7 @@ function printMemberCard(me){
   const year=new Date().getFullYear();
   const id=`ZH-${String(me.id).padStart(3,"0")}`;
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8">
-<title>Kartela — ${me.name}</title>
+<title>Kartela — ${escH(me.name)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1935,8 +1935,8 @@ p{font-size:13px;color:#9A938F;margin-bottom:24px}
     <div class="row"><div class="logo">VETËVENDOSJE!</div><div class="sub">Pika Zürich<br>Zvicër</div></div>
     <div style="position:relative">
       <div class="name-label">ANËTAR</div>
-      <div class="name">${me.name}</div>
-      <div class="role">${me.role}</div>
+      <div class="name">${escH(me.name)}</div>
+      <div class="role">${escH(me.role)}</div>
     </div>
     <div class="footer">
       <div><div class="valid-label">VLEFSHMËRIA</div><div class="valid-val">31.12.${year}</div></div>
@@ -1946,8 +1946,8 @@ p{font-size:13px;color:#9A938F;margin-bottom:24px}
   <div class="card back">
     <div class="mag"><div class="stripe"></div></div>
     <div class="info-row">
-      <div class="info-item"><div class="info-lbl">KANTONI</div><div class="info-val">${me.kanton}</div></div>
-      <div class="info-item"><div class="info-lbl">ANËTAR QË NGA</div><div class="info-val">${me.joined}</div></div>
+      <div class="info-item"><div class="info-lbl">KANTONI</div><div class="info-val">${escH(me.kanton)}</div></div>
+      <div class="info-item"><div class="info-lbl">ANËTAR QË NGA</div><div class="info-val">${escH(me.joined)}</div></div>
     </div>
     <div class="qr-box">
       <div class="qr-grid">${[1,1,1,1,1,1,1,0,1,0,0,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,0,1,0,0,0,1,0,1,1,1,1,1,1,1].map(v=>`<div class="qr-cell ${v?"qr-dark":"qr-light"}"></div>`).join("")}</div>
@@ -2142,17 +2142,17 @@ function generateReport(members,events,payments=null){
   const upcoming=events.filter(e=>!e.past);
   const memberRows=members.map(m=>`
     <tr>
-      <td>${m.name}</td><td>${m.role}</td><td>${m.kanton}</td>
+      <td>${escH(m.name)}</td><td>${escH(m.role)}</td><td>${escH(m.kanton)}</td>
       <td>${m.status==="aktiv"?"✓ Aktiv":"Joaktiv"}</td>
       <td style="color:${m.exempt?"#4338CA":m.pay==="paguar"?"#1E8A4C":"#B97A10"};font-weight:600">
         ${m.exempt?"Liruar":m.pay==="paguar"?"Paguar ✓":"Papaguar"}
       </td>
-      <td>${m.joined}</td>
+      <td>${escH(m.joined)}</td>
     </tr>`).join("");
   const eventRows=upcoming.map(e=>`
-    <tr><td>${e.title}</td><td>${e.date} · ${e.time}</td><td>${e.place}</td><td>${e.rsvp.length}/${e.max}</td></tr>`).join("");
+    <tr><td>${escH(e.title)}</td><td>${escH(e.date)} · ${escH(e.time)}</td><td>${escH(e.place)}</td><td>${e.rsvp.length}/${escH(e.max)}</td></tr>`).join("");
   const finRows=FM.map(m=>`
-    <tr><td>${m.m} 2026</td><td>CHF ${m.collected}</td>
+    <tr><td>${escH(m.m)} 2026</td><td>CHF ${escH(m.collected)}</td>
     <td><div style="background:#eee;border-radius:4px;height:8px"><div style="background:#1E8A4C;height:8px;border-radius:4px;width:${Math.round(m.collected/Math.max(...FM.map(x=>x.collected),1)*100)}%"></div></div></td></tr>`).join("");
   const html=`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8">
 <title>Raport Mujor — VV Pika Zürich</title>
@@ -8065,4 +8065,15 @@ function formErrorText(error,fallback){
   if(/invalid signature/.test(msg)) return "Nënshkrimi nuk është i vlefshëm. Nënshkruaj përsëri.";
   if(/too large/.test(msg)) return "Të dhënat janë shumë të mëdha.";
   return fallback;
+}
+
+/* Escapes text for the HTML print/share windows (shareEventCard, printMemberCard, generateReport):
+   they are opened with document.write in the app's origin, so names/titles must never become markup. */
+function escH(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* CSV: a cell that starts with = + - @ (or tab/CR) is run as a formula by Excel ("CSV injection").
+   Such cells get a leading ' so they stay text; phone numbers like +41 79 … are left as they are. */
+function csvSafe(v){
+  const s=String(v??"");
+  return /^[=@\t\r]/.test(s)||/^[+-](?![\d\s()]*$)/.test(s)?"'"+s:s;
 }
