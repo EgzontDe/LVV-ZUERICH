@@ -568,7 +568,7 @@ const DE={
   /* stat labels */"Anëtarë total":"Mitglieder gesamt","Anëtarë aktivë":"Aktive Mitglieder","Kuota paguar":"Beitrag bezahlt","Eventet e ardhshme":"Kommende Events","Kuota vjetore":"Jahresbeitrag","Pagesa 2026":"Zahlung 2026","Anëtar prej":"Mitglied seit","Arkëtuar YTD":"Einnahmen YTD","Target vjetor":"Jahresziel","Progresi":"Fortschritt","Anëtarë 2026":"Mitglieder 2026","Rritja këtë vit":"Wachstum dieses Jahr","Themeluar":"Gegründet","Kantone të përfaqësuara":"Vertretene Kantone","Kantoni me më shumë":"Stärkster Kanton","Anëtarë gjithsej":"Mitglieder gesamt","Gjithsej kërkesa":"Anfragen gesamt","Presin përgjigje":"Warten auf Antwort","U përgjigj":"Beantwortet","Total referime":"Empfehlungen gesamt","Rekrutues aktivë":"Aktive Werber","Rekrutues kryesor":"Top-Werber","Kanë ardhur":"Anwesend","Mungojnë":"Fehlend","Të regjistruar":"Registriert","Gjithsej":"Gesamt","Presin":"Warten","Donacioni mesatar":"Ø Spende","Donacioni më i madh":"Größte Spende","Të bëra":"Zu tun","Për t'u bërë":"Zu tun","Detyrat e mia":"Meine Aufgaben","Duke bërë":"In Arbeit","Bërë":"Erledigt",
   /* buttons */"Shto anëtar":"Mitglied +","Krijo event":"Event +","Shto detyrë":"Aufgabe +","Dil":"Abmelden","Paguaj tani":"Jetzt zahlen","Paguaj":"Bezahlen","Konfirmo pagesën me TWINT":"Mit TWINT bestätigen","Konfirmo pagesën me PostFinance":"Mit PostFinance bestätigen",
   /* roles */"Admin":"Admin","Anëtar":"Mitglied","Sekretar / Admin":"Sekretär / Admin",
-  /* login */"Mirëserdhët":"Willkommen","Hyni në platformë":"Plattform-Login","Zgjidhni rolin tuaj për të vazhduar":"Wählen Sie Ihre Rolle","Administrator":"Administrator","Apliko për anëtarësim":"Mitgliedschaft beantragen","Hyni si Blerim Gashi (demo)":"Als Blerim Gashi einloggen (Demo)","Qasje e plotë — Egzont Demiri":"Vollzugriff — Egzont Demiri","Formulari publik i aplikimit":"Öffentliches Antragsformular",
+  /* login */"Mirëserdhët":"Willkommen","Hyni në platformë":"Plattform-Login","Hyni me email-in dhe fjalëkalimin tuaj":"Mit E-Mail und Passwort anmelden","Nuk je ende anëtar?":"Noch kein Mitglied?","Administrator":"Administrator","Apliko për anëtarësim":"Mitgliedschaft beantragen","Formulari publik i aplikimit":"Öffentliches Antragsformular",
 };
 
 function useInstallPrompt(){
@@ -698,27 +698,15 @@ function Login({onLogin,lang="sq",onLangToggle,onBack}){
         <div style={{marginBottom:32}}>
           <div className="vv-eyebrow" style={{marginBottom:8}}>{t("Mirëserdhët")}</div>
           <h2 style={{fontFamily:"'Archivo',sans-serif",fontWeight:800,fontSize:26,margin:"0 0 6px"}}>{t("Hyni në platformë")}</h2>
-          <p style={{color:C.inkSoft,fontSize:14,margin:0}}>{t("Zgjidhni rolin tuaj për të vazhduar")}</p>
+          <p style={{color:C.inkSoft,fontSize:14,margin:0}}>{t("Hyni me email-in dhe fjalëkalimin tuaj")}</p>
         </div>
         <LoginForm onLogin={onLogin}/>
-        <div className="vv-login-divider"><span>ose provo versionin demo</span></div>
-        <div style={{display:"flex",flexDirection:"column",gap:12}}>
-          <button className="vv-rolecard" onClick={()=>onLogin("member")}>
-            <div className="vv-emblem"><User size={17}/></div>
-            <div><div style={{fontWeight:700,fontSize:15}}>{t("Anëtar")}</div><div style={{fontSize:13,color:C.inkSoft,marginTop:2}}>{t("Hyni si Blerim Gashi (demo)")}</div></div>
-            <ChevronRight size={18} style={{marginLeft:"auto",color:C.inkSoft}}/>
-          </button>
-          <button className="vv-rolecard" onClick={()=>onLogin("admin")}>
-            <div className="vv-emblem" style={{background:C.ink}}><ShieldCheck size={17}/></div>
-            <div><div style={{fontWeight:700,fontSize:15}}>{t("Administrator")}</div><div style={{fontSize:13,color:C.inkSoft,marginTop:2}}>{t("Qasje e plotë — Egzont Demiri")}</div></div>
-            <ChevronRight size={18} style={{marginLeft:"auto",color:C.inkSoft}}/>
-          </button>
-          <button className="vv-rolecard" onClick={()=>onLogin("apply")} style={{borderStyle:"dashed"}}>
-            <div className="vv-emblem" style={{background:C.green}}><UserPlus size={17}/></div>
-            <div><div style={{fontWeight:700,fontSize:15}}>{t("Apliko për anëtarësim")}</div><div style={{fontSize:13,color:C.inkSoft,marginTop:2}}>{t("Formulari publik i aplikimit")}</div></div>
-            <ChevronRight size={18} style={{marginLeft:"auto",color:C.inkSoft}}/>
-          </button>
-        </div>
+        <div className="vv-login-divider"><span>{t("Nuk je ende anëtar?")}</span></div>
+        <button className="vv-rolecard" onClick={()=>onLogin("apply")} style={{borderStyle:"dashed"}}>
+          <div className="vv-emblem" style={{background:C.green}}><UserPlus size={17}/></div>
+          <div><div style={{fontWeight:700,fontSize:15}}>{t("Apliko për anëtarësim")}</div><div style={{fontSize:13,color:C.inkSoft,marginTop:2}}>{t("Formulari publik i aplikimit")}</div></div>
+          <ChevronRight size={18} style={{marginLeft:"auto",color:C.inkSoft}}/>
+        </button>
       </div>
     </div>
   );
@@ -4161,6 +4149,8 @@ export default function App(){
 
   function handleLogin(r,auth=null){
     if(r==="apply"){setRole("apply");return;}
+    // No more demo logins: the app shell opens only with a verified Supabase session/profile.
+    if(!auth||!supabase) return;
     setAuthUser(auth);
     if(r==="member") setShowOnboarding(true);
     setRole(r);
@@ -5284,7 +5274,7 @@ function LoginForm({onLogin}){
   async function submit(e){
     e.preventDefault();
     setErr("");setInfo("");
-    if(!supabase){setErr("Hyrja me email nuk është aktivizuar ende. Përdor versionin demo më poshtë.");return;}
+    if(!supabase){setErr("Hyrja nuk është e disponueshme për momentin. Provo përsëri më vonë.");return;}
     if(!email.trim()){setErr("Shkruaj email-in.");return;}
     if(mode==="reset"){
       setBusy(true);
