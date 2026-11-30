@@ -3,7 +3,7 @@
 //  - Chrome-i hapet në ekran (headed) dhe çdo veprim ngadalësohet (slowMo), që publiku ta ndjekë
 //  - testet nisen një nga një (workers: 1), jo paralelisht
 //  - për çdo test ruhen video, pamje ekrani dhe trace → i sheh te raporti
-//  - vetëm testet demo 01–05 (testet 10/11 kërkojnë llogari reale)
+//  - vetëm testet 01–05 pa llogari (testet 10/11 kërkojnë llogari reale)
 // Ngadalësimin e ndryshon me variablën SLOWMO (milisekonda), p.sh. në PowerShell:
 //   $env:SLOWMO=1200; npm run test:demo
 import { defineConfig } from "@playwright/test";

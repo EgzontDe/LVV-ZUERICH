@@ -1,21 +1,11 @@
-// USHTRIMI 2 — Admini hap Eventet dhe sheh eventet demo
+// MËSIMI 4 — Pa hyrje nuk shihet asnjë faqe e brendshme
 import { test, expect } from "@playwright/test";
-import { hapHyrjen } from "./helpers.js";
 
-test("admini sheh eventet", async ({ page }) => {
-  await hapHyrjen(page);
-  await page.getByText("Qasje e plotë — Egzont Demiri").click();
-
-  await page.getByRole("button", { name: "Eventet" }).first().click();
-
-  // Katër eventet nga seedEvents
-  for (const titulli of [
-    "Mbledhja e Rregullt e Pikës",
-    "Festa e Flamurit — 28 Nëntori",
-    "Aksion Humanitar për Familjet",
-    "Manifestim për Pavarësinë",
-  ]) {
-    await expect(page.getByText(titulli).first()).toBeVisible();
+test("faqja publike nuk shfaq menutë e adminit pa hyrje", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  for (const tab of ["Anëtarët", "Pagesat", "Financat", "Cilësimet"]) {
+    await expect(page.getByRole("button", { name: tab, exact: true })).toHaveCount(0);
   }
-  await page.screenshot({ path: "test-results/admin-eventet.png", fullPage: true });
 });

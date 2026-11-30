@@ -1,23 +1,22 @@
-// MËSIMI 2 — Hyrja demo si anëtar dhe si administrator
+// MËSIMI 2 — Hyrja: butonat demo NUK ekzistojnë më (siguria, 30.11.2026)
 import { test, expect } from "@playwright/test";
-import { hapHyrjen, kaloMagjistarin } from "./helpers.js";
+import { hapHyrjen } from "./helpers.js";
 
-// beforeEach ekzekutohet para çdo testi në këtë skedar
 test.beforeEach(async ({ page }) => {
   await hapHyrjen(page);
 });
 
-test("anëtari demo (Blerim Gashi) hyn", async ({ page }) => {
-  await page.getByText("Hyni si Blerim Gashi (demo)").click();
-  await kaloMagjistarin(page);
-  // Menuja e anëtarit shfaqet vetëm pas magjistarit, te paneli i vërtetë
-  await expect(page.getByRole("button", { name: "Faturat" }).first()).toBeVisible();
-  await expect(page.getByText("Hapi 1 nga 4")).toHaveCount(0);
-  await page.screenshot({ path: "test-results/anetari.png", fullPage: true });
+test("nuk ka butona hyrjeje demo", async ({ page }) => {
+  await expect(page.getByText("Hyni me email-in dhe fjalëkalimin tuaj")).toBeVisible();
+  await expect(page.getByText(/Demo/i)).toHaveCount(0);
+  await expect(page.getByText("Blerim Gashi")).toHaveCount(0);
+  await expect(page.getByText("Qasje e plotë — Egzont Demiri")).toHaveCount(0);
 });
 
-test("administratori demo hap listën e anëtarëve", async ({ page }) => {
-  await page.getByText("Qasje e plotë — Egzont Demiri").click();
-  await page.getByRole("button", { name: "Anëtarët" }).first().click();
-  await expect(page.getByText("Blerim Gashi").first()).toBeVisible();
+test("pa fjalëkalim nuk hyn njeri", async ({ page }) => {
+  await page.locator("#vv-login-email").fill("dikush@shembull.ch");
+  await page.getByRole("button", { name: "Hyr", exact: true }).click();
+  // forma mbetet aty, paneli nuk hapet
+  await expect(page.locator("#vv-login-pw")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Anëtarët" })).toHaveCount(0);
 });
