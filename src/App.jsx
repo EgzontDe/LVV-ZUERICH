@@ -756,7 +756,7 @@ function ApplyForm({onBack}){
               const {error}=await supabase.from("applications").insert({id:Date.now(),name:name.trim(),email:email.trim(),status:"aplikim",
                 extra:{...rest,applied:new Date().toLocaleDateString("de-CH"),referredBy:null}});
               setSending(false);
-              if(error){console.error("[apply]",error);showToast("Aplikimi nuk u dërgua. Provo përsëri.");return;}
+              if(error){console.error("[apply]",error);showToast(formErrorText(error,"Aplikimi nuk u dërgua. Provo përsëri."));return;}
             }
             setStep(2);
           }}>
@@ -6729,7 +6729,7 @@ function MembershipApplyForm({onBack}){
       setSending(true);
       const {error}=await supabase.from("applications").insert({id,name,email,status:"aplikim",extra});
       setSending(false);
-      if(error){console.error("[apply]",error);showToast("Aplikimi nuk u dërgua. Provo përsëri.");return;}
+      if(error){console.error("[apply]",error);showToast(formErrorText(error,"Aplikimi nuk u dërgua. Provo përsëri."));return;}
       // Email to the board; the application is saved even if this fails.
       supabase.functions.invoke("notify-application",{body:{id}}).catch(()=>{});
     }
@@ -7428,7 +7428,7 @@ function OutreachInterestForm({group,onBack}){
     setBusy(true);
     const {error}=supabase?await supabase.rpc("outreach_signup",{p_group:group,p_name:f.name,p_phone:f.phone,p_email:f.email,p_universiteti:f.uni,p_consent:true,p_ref:ref}):{error:null};
     setBusy(false);
-    if(error){console.error("[informohu]",error);setErr("Nuk u dërgua. Provo përsëri.");return;}
+    if(error){console.error("[informohu]",error);setErr(formErrorText(error,"Nuk u dërgua. Provo përsëri."));return;}
     setDone(true);
   }
   const lbl={display:"block",fontSize:13,fontWeight:600,marginBottom:5};
@@ -8054,4 +8054,15 @@ function GroupTasks({group,members,meId,live}){
     return list;
   },[members,helpers]);
   return <AdminTasks members={people} meId={meId} live={live}/>;
+}
+
+/* Public forms: readable messages for the database limits (migration public_forms_rate_limit). */
+function formErrorText(error,fallback){
+  const msg=(error&&error.message)||"";
+  if(/too_many_requests/.test(msg)) return "Shumë dërgime për momentin. Provo përsëri pas pak minutash.";
+  if(/invalid email/.test(msg)) return "Email-i nuk është i vlefshëm.";
+  if(/invalid name/.test(msg)) return "Shkruaj emrin dhe mbiemrin.";
+  if(/invalid signature/.test(msg)) return "Nënshkrimi nuk është i vlefshëm. Nënshkruaj përsëri.";
+  if(/too large/.test(msg)) return "Të dhënat janë shumë të mëdha.";
+  return fallback;
 }
