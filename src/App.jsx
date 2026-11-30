@@ -6872,6 +6872,8 @@ function useOutreach(group,live){
   const [contacts,setContacts]=useState(null);
   const [referrals,setReferrals]=useState(null);
   async function loadMembers(){
+    // SP/VV (partner group) has no member list: the database refuses it, so don't ask (no error toast).
+    if(OUTREACH_GROUPS[group]&&OUTREACH_GROUPS[group].partner){setMembers([]);return;}
     const {data,error}=await supabase.rpc("list_group_members",{p_group:group});
     if(error){dbError(error,"Lista nuk u ngarkua.");setMembers([]);return;}
     setMembers(data||[]);
